@@ -4,7 +4,8 @@ Please add custom configuration snippets and commands here.
 
 #+begin_src emacs-lisp
   (defun jinx--add-to-abbrev (overlay word)
-    "Add misspelling under OVERLAY to WORD to global abbrev table."
+    "Add abbreviation to `global-abbrev-table'.
+The misspelled word is taken from OVERLAY.  WORD is the corrected word."
     (let ((abbrev (buffer-substring-no-properties
                     (overlay-start overlay)
                     (overlay-end overlay))))
