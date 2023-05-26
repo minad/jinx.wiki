@@ -1,5 +1,19 @@
 Please add custom configuration snippets and commands here.
 
+* Save misspelling and correction as abbreviation
+
+#+begin_src emacs-lisp
+  (defun jinx--add-to-abbrev (overlay word)
+    "Add misspelling under OVERLAY to WORD to global abbrev table."
+    (let ((abbrev (buffer-substring-no-properties
+                    (overlay-start overlay)
+                    (overlay-end overlay))))
+      (message "Abbrev: %s -> %s" abbrev word)
+      (define-abbrev global-abbrev-table abbrev word)))
+
+  (advice-add 'jinx--correct-replace :before #'jinx--add-to-abbrev)
+#+end_src
+
 * Use special ~LocalWords~ keyword with Jinx
 
 Emacs's builtin ispell (a spell-checker interface) has a "LocalWords" feature.
