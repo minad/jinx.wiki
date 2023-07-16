@@ -57,6 +57,8 @@ Those are the words following `ispell-words-keyword' (usually
   (let ((ispell-localwords (my/jinx-ispell-localwords)))
     (setq jinx-local-words (concat jinx-local-words ispell-localwords))
     (setq jinx--session-words (append jinx--session-words (split-string ispell-localwords)))))
+
+(add-hook 'jinx-mode-hook #'my/jinx-add-ispell-localwords)
 #+end_src
 
 ** Make Jinx write ~LocalWords~
@@ -70,6 +72,7 @@ of populating the =jinx-local-words= variable. This can be done with:
 If SAVE is non-nil save, otherwise format candidate given action KEY."
   (if save
       (progn
+        (require 'ispell)
         (ispell-add-per-file-word-list word)
         (add-to-list 'jinx--session-words word)
         (setq jinx-local-words
