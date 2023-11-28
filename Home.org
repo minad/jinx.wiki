@@ -85,3 +85,34 @@ If SAVE is non-nil save, otherwise format candidate given action KEY."
 
 (setf (alist-get ?* jinx--save-keys) #'my/jinx-save-as-ispell-localword)
 #+end_src
+
+* Ignore case while spell-checking
+
+If you're like @mekeor and you stick to lower-case for informal documents, and you still would like to have spell-checking, but it should disregard the case of words, the following code provides a command that you can invoke in the buffer of such an informal document:
+
+#+begin_src elisp
+(defun my-jinx--lower-case-word-valid-p (start)
+  "Return non-nil if word, that is assumed to be in lower case, at
+START is valid, or would be valid if capitalized or upcased."
+  (let ((word (buffer-substring-no-properties start (point))))
+    (or (member word jinx--session-words)
+      (cl-loop for dict in jinx--dicts thereis
+        (or
+          (jinx--mod-check dict (upcase word))
+          (jinx--mod-check dict (capitalize word))
+          (jinx--mod-check dict word))))))
+
+(defun my-jinx-lower-case-only ()
+  "Make `jinx-mode' assume that everything in the current buffer is
+written in lower case and it ignore casing while spell-checking."
+  (interactive)
+  (jinx-mode 0)
+  (set (make-local-variable 'jinx--predicates)
+    (cl-substitute
+      #'my-jinx--lower-case-word-valid-p
+      #'jinx--word-valid-p
+      jinx--predicates))
+  (jinx-mode 1))
+#+end_src
+
+Source: https://github.com/minad/jinx/discussions/119
