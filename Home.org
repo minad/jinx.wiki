@@ -81,7 +81,7 @@ If SAVE is non-nil save, otherwise format candidate given action KEY."
                       (cons word (split-string jinx-local-words)))
                      #'string<)
                " "))))
-      (list key word "File")))
+      (list key word "File"))
 
 (setf (alist-get ?* jinx--save-keys) #'my/jinx-save-as-ispell-localword)
 #+end_src
