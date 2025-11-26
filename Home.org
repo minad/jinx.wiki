@@ -121,14 +121,11 @@ Source: https://github.com/minad/jinx/discussions/119
 
 ** Install from distribution packages
 
-# *** [[https://packages.fedoraproject.org/pkgs/emacs-jinx/emacs-jinx/][Fedora FIXME and newer]]
-# 
-# Depends on https://bugzilla.redhat.com/show_bug.cgi?id=2416747.
-# Uncomment this block and remove this note when that is complete.
-# 
-# #+begin_src shell
-# sudo dnf install emacs-jinx
-# #+end_src
+*** [[https://packages.fedoraproject.org/pkgs/emacs-jinx/emacs-jinx/][Fedora 44 and newer]]
+
+#+begin_src shell
+sudo dnf install emacs-jinx
+#+end_src
 
 *** [[https://build.opensuse.org/package/show/editors/emacs-jinx][OpenSUSE Leap 16.0 and newer]]
 
