@@ -132,3 +132,23 @@ sudo dnf install emacs-jinx
 #+begin_src shell
 sudo zypper install emacs-jinx
 #+end_src
+
+** Automatically install build dependencies
+
+#+begin_src emacs-lisp
+(unless (locate-library
+         (file-name-with-extension "jinx-mod" module-file-suffix) t)
+  (use-package system-packages :ensure t)
+  (system-packages-ensure
+   (cond ((eq system-packages-package-manager 'apt)
+          (list "gcc" "libenchant-2-dev" "pkgconf"))
+         ((eq system-packages-package-manager 'pacman)
+          (list "enchant" "gcc" "pkgconf"))
+         ((eq system-packages-package-manager 'emerge)
+          "enchant")
+         ((eq system-packages-package-manager 'xbps-install)
+          (list "enchant2-devel" "gcc" "pkgconf"))
+         ((or (eq system-packages-package-manager 'dnf)
+              (eq system-packages-package-manager 'zypper))
+          (list "/usr/bin/gcc" "/usr/bin/pkg-config" "pkgconfig(enchant-2)")))))
+#+end_src
