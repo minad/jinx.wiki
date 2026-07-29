@@ -63,6 +63,8 @@ Those are the words following `ispell-words-keyword' (usually
 
 ** Make Jinx write ~LocalWords~
 
+*NOTE*: This snippet is outdated since https://github.com/minad/jinx/commit/c728b47205f8a8f19070985aaa3c9ec890a62e22 and needs to be updated to the new save function convention.
+
 You might want Jinx to insert unknown words after the LocalWords keyword instead
 of populating the =jinx-local-words= variable. This can be done with:
 
