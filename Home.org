@@ -121,20 +121,6 @@ Source: https://github.com/minad/jinx/discussions/119
 
 * Installation tips
 
-** Install from distribution packages
-
-*** [[https://packages.fedoraproject.org/pkgs/emacs-jinx/emacs-jinx/][Fedora 44 and newer]]
-
-#+begin_src shell
-sudo dnf install emacs-jinx
-#+end_src
-
-*** [[https://build.opensuse.org/package/show/editors/emacs-jinx][OpenSUSE Leap 16.0 and newer]]
-
-#+begin_src shell
-sudo zypper install emacs-jinx
-#+end_src
-
 ** Automatically install build dependencies
 
 #+begin_src emacs-lisp
