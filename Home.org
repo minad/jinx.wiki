@@ -63,6 +63,9 @@ Those are the words following `ispell-words-keyword' (usually
 
 ** Make Jinx write ~LocalWords~
 
+NOTE: The following definition does not handle removal of a word from the
+local word list; it only removes the word from the session.
+
 You might want Jinx to insert unknown words after the LocalWords keyword instead
 of populating the =jinx-local-words= variable. This can be done with:
 
