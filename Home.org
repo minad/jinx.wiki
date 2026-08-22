@@ -71,27 +71,20 @@ of populating the =jinx-local-words= variable. This can be done with:
   "Add or remove WORD using ispell's `ispell-words-keyword', or format word.
 
 ACTION can be add, remove, has, format; in the last case, format with KEY."
-  (let* ((idx (seq-position word key (lambda (x y) (not (equal x y)))))
-         (dict (or (nth idx jinx--dicts) (user-error "Invalid dictionary")))
-         (word (substring word idx)))
-    (pcase-exhaustive action
-      ('add (progn
-        (require 'ispell)
-        (ispell-add-per-file-word-list word)
-        (add-to-list 'jinx--session-words word)
-        (setq jinx-local-words
-              (string-join
-               (sort (delete-dups
-                      (cons word (split-string jinx-local-words)))
-                     #'string<)
-               " "))))
-      ('remove (jinx--mod-remove dict word))
-      ('has (jinx--mod-has dict word))
-      ('format
-       (cl-loop
-        for dict in jinx--dicts for idx from 1 collect
-        (list (make-string idx key) word
-              (format "File:%s" (car (jinx--mod-describe dict)))))))))
+  (pcase-exhaustive action
+    ('add (progn
+            (require 'ispell)
+            (ispell-add-per-file-word-list word)
+            (add-to-list 'jinx--session-words word)
+            (setq jinx-local-words
+                  (string-join
+                   (sort (delete-dups
+                          (cons word (split-string jinx-local-words)))
+                         #'string<)
+                   " "))))
+    ('remove (cl-callf2 remove word jinx--session-words))
+    ('has (member word (split-string jinx-local-words)))
+    ('format `((,(char-to-string key) ,word "File")))))
 
 (setf (alist-get ?* jinx--save-keys) #'my/jinx-save-as-ispell-localword)
 #+end_src
